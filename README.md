@@ -172,5 +172,272 @@ Just like weather forecasting, predicting unknown future outcomes from past data
 - **AlphaGo & Chess:** Trained across millions of games; moves leading to wins are reinforced, while losing moves are discouraged.
 
 ---
+# Machine Learning: Teach by Doing — Day 6
+## Linear Classifiers (Part 1)
+
+**Source:** ML Teach by Doing Day 6: Linear Classifiers Part 1 (Vizuara)  
+**Instructor:** Dr. Raj Dandekar  
+**Primary Reference:** MIT 6.036 – Introduction to Machine Learning
+
+---
+
+## 1. Problem Setup & Labels
+
+### Task
+Build a **Linear Classifier** to distinguish between Dogs and Cats using two features.
+
+### Input Features
+
+| Feature | Description | Axis |
+|---|---|---|
+| X₁ | Whisker Length | X-axis |
+| X₂ | Ear Flappiness Index | Y-axis |
+
+- **Whisker Length (X₁):** Represents the length of an animal's whiskers.
+- **Ear Flappiness Index (X₂):** Represents the degree of ear flappiness or movement.
+
+### Output Labels
+
+| Animal | Label |
+|---|---|
+| Dog | +1 |
+| Cat | -1 |
+
+The classifier uses these labels to distinguish between the two classes.
+
+---
+
+## 2. Connecting to the 6 ML Steps (Focus: Steps 1–3)
+
+### Step 1 — Gather Data
+
+- Collect data for Dogs and Cats.
+- Represent each animal using two features (X₁, X₂).
+- Plot the feature points in a 2D coordinate system.
+- Assign labels: Dog (+1) and Cat (-1).
+
+### Step 2 — Hypothesis Class
+
+The hypothesis class is the set of all possible straight lines (decision boundaries) in 2D feature space.
+
+Each straight line represents a possible classifier that can separate Dogs and Cats.
+
+### Step 3 — Loss Function
+
+The loss function measures how many training examples a hypothesis misclassifies.
+
+- Correct prediction → 0 error
+- Incorrect prediction → 1 error
+
+**Total Loss = Number of Misclassified Training Examples**
+
+The objective is to find a decision boundary that minimizes the total classification errors.
+
+**Note:** Steps 4–6, including finding/running the algorithm and validation, are deferred to Day 7.
+
+---
+
+## 3. Mathematical Representation of the Hypothesis Class
+
+### 3.1 Straight Line Equation
+
+A straight line in 2D feature space is represented as:
+
+\[
+\theta_1 X_1+\theta_2 X_2+\theta_0=0
+\]
+
+Where:
+
+- X₁ = Whisker Length
+- X₂ = Ear Flappiness Index
+- θ₁ = Weight of the first feature
+- θ₂ = Weight of the second feature
+- θ₀ = Bias or intercept
+
+### 3.2 Hypothesis Function
+
+The hypothesis function uses the sign operator to classify the input data.
+
+\[
+h(X;\theta_1,\theta_2,\theta_0)
+=
+\operatorname{sign}(\theta_1X_1+\theta_2X_2+\theta_0)
+\]
+
+The sign function returns:
+
+\[
+h(X)=
+\begin{cases}
++1 & \text{if } \theta_1X_1+\theta_2X_2+\theta_0>0\\
+-1 & \text{if } \theta_1X_1+\theta_2X_2+\theta_0<0
+\end{cases}
+\]
+
+- Positive output (+1) → Dog
+- Negative output (-1) → Cat
+- Zero → Point lies on the decision boundary.
+
+### Goal
+
+Choose suitable values of \((\theta_1,\theta_2,\theta_0)\) so that the separating line minimizes classification errors.
+
+---
+
+## 4. Graphs & Visual Walkthrough
+
+### Graph A: Conceptual Feature Space & Candidate Lines
+
+The following graph represents the conceptual distribution of Dogs and Cats in a 2D feature space.
+
+```text
+Ear Flappiness (X2)
+       ^
+       |
+       |   [Dogs: +1]          \   (possible straight lines)
+       |     +  +  +            \
+       |                         \
+       |                          \   [Cats: -1]
+       |                           \
+       |                            -  -  -
+       |
+       +------------------------------------> Whisker Length (X1)
+```
+
+**Observations:**
+
+- Dogs tend to cluster at higher ear flappiness and shorter whisker lengths.
+- Cats tend to cluster at lower ear flappiness and longer whisker lengths.
+- Infinite straight lines can be considered as possible decision boundaries.
+- We need a rule to select the best separating line.
+
+### Graph B: Practical Demo Dataset & Two Hypotheses
+
+#### Dataset
+
+**Dog Points (+1):**
+
+\[
+(1,1),\ (1,2),\ (2,3),\ (2,4)
+\]
+
+**Cat Points (-1):**
+
+\[
+(4,2),\ (5,1),\ (5,3)
+\]
+
+#### Candidate Decision Boundaries
+
+**H₁: Diagonal Separator**
+
+\[
+X_2-X_1+1=0
+\]
+
+**H₂: Horizontal Separator**
+
+\[
+X_2-1.5=0
+\]
+
+#### Practical Graph
+
+```text
+X2 (Ear Flappiness)
+
+  4 |        + (2,4)
+  3 |        + (2,3)                 - (5,3)
+  2 |  + (1,2)          - (4,2)
+  1 |  + (1,1)                       - (5,1)
+    |
+    +-------------------------------------> X1 (Whisker Length)
+        1       2       3       4       5
+
+H1: X2 - X1 + 1 = 0  (Diagonal separator)
+H2: X2 - 1.5 = 0     (Horizontal separator)
+```
+
+**Note:** The equations define the exact decision boundaries. H₁ is a diagonal line and H₂ is a horizontal line.
+
+---
+
+## 5. Step-by-Step Evaluation of Hypotheses
+
+We evaluate both hypotheses using the sign function and compare their predictions with the true labels.
+
+### Evaluation Table
+
+| Data Point (X₁, X₂) | True Label | H₁ Value | H₁ Prediction | H₁ Error? | H₂ Value | H₂ Prediction | H₂ Error? |
+|---|---:|---:|---:|---|---:|---:|---|
+| (1,1) | +1 | +1 | +1 | No | -0.5 | -1 | Yes |
+| (1,2) | +1 | +2 | +1 | No | +0.5 | +1 | No |
+| (2,3) | +1 | +2 | +1 | No | +1.5 | +1 | No |
+| (2,4) | +1 | +3 | +1 | No | +2.5 | +1 | No |
+| (4,2) | -1 | -1 | -1 | No | +0.5 | +1 | Yes |
+| (5,1) | -1 | -3 | -1 | No | -0.5 | -1 | No |
+| (5,3) | -1 | -1 | -1 | No | +1.5 | +1 | Yes |
+
+### Evaluation Process
+
+For each data point:
+
+1. Substitute X₁ and X₂ into the hypothesis equation.
+2. Calculate the numerical result.
+3. Apply the sign function.
+4. Compare the predicted label with the true label.
+5. Count the classification errors.
+
+### H₁ Evaluation
+
+\[
+L(H_1)=0
+\]
+
+- Total training examples = 7
+- Correct predictions = 7
+- Misclassified examples = 0
+
+**Result:** H₁ correctly classifies all training examples.
+
+### H₂ Evaluation
+
+\[
+L(H_2)=3
+\]
+
+- Total training examples = 7
+- Correct predictions = 4
+- Misclassified examples = 3
+
+**Result:** H₂ incorrectly classifies three training examples.
+
+---
+
+## 6. Final Comparison
+
+| Criteria | H₁ | H₂ |
+|---|---:|---:|
+| Total Data Points | 7 | 7 |
+| Correct Predictions | 7 | 4 |
+| Classification Errors | 0 | 3 |
+| Total Loss | 0 | 3 |
+
+### Final Decision
+
+Comparing the two hypotheses:
+
+\[
+L(H_1)<L(H_2)
+\]
+
+Therefore, H₁ is selected because it produces zero classification errors on the given training dataset.
+
+\[
+\boxed{H_1:X_2-X_1+1=0}
+\]
+
+---
 
 
