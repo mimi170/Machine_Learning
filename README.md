@@ -111,5 +111,66 @@ The core ML question is:
 Just like weather forecasting, predicting unknown future outcomes from past data is what makes **generalization** the central goal of Machine Learning.
 
 ---
+# Machine Learning: Teach by Doing — Day 3 Notes
+
+**Source:** [ML Teach by Doing Day 3: Types of ML Models (Vizuara)](http://www.youtube.com/watch?v=5twXk7iZzNs)
+
+**Primary Reference:** MIT 6.036 *Introduction to Machine Learning* (supplemented with practical demos and Microsoft *ML for Beginners*)
+
+---
+
+## 1. Supervised Learning
+
+- **Core Idea:** Given a dataset of \(n\) input-output pairs \((X, Y)\), the model learns the relationship or mapping between inputs (\(X\)) and outputs (\(Y\)) so it can predict outputs for unseen future inputs.
+- **Why "Supervised":** Training uses **labeled data** (question-and-answer pairs), where there is a clear right or wrong answer.
+
+### Examples
+
+- **Heart Attack Risk:** \(X\) = blood pressure, glucose levels → \(Y\) = whether the patient is likely to have a heart attack.
+- **Face Unlock / Self-Driving Cars:** \(X\) = image → \(Y\) = identity, pedestrian, or car.
+- **Cats vs. Dogs (Teachable Machine Demo):** Trained on 10 cat images and 10 dog images to classify new images.
+
+### Classification & Binary Classification
+
+- **Classification:** A subcategory of supervised learning where outputs take **discrete values** (e.g., +1 or -1, cat or dog).
+- **Binary Classification:** Classification with exactly **two** output categories.
+
+**Example: Brain Tumor MRI Project**
+
+- Trained on malignant and benign MRI scans (~120 examples per class in the demo).
+- Classifies new scans as tumor present/malignant or absent/benign.
+
+---
+
+## 2. Unsupervised Learning
+
+- **Core Idea:** There are **no input-output pairs** and no right/wrong labels. The model is given a dataset and must discover hidden **patterns, groupings, or structure** on its own.
+
+### Examples
+
+- **Amazon Recommendations:** ("Customers who bought this item also bought") — Groups users with similar purchase histories and recommends items bought by similar customers.
+- **Iris Flower Clustering (K-Means):** Uses measurements (sepal length, sepal width, petal length, petal width) without species labels to group flowers into 3 clusters:
+  - *Iris setosa*
+  - *Iris versicolor*
+  - *Iris virginica*
+
+---
+
+## 3. Reinforcement Learning (RL)
+
+- **Core Idea:** Maps states/inputs (\(X\)) to actions/outputs (\(Y\)) **without a static training dataset** and without direct supervised labels. Instead, learning happens through trial-and-error interaction.
+
+### Interaction Loop
+
+1. An **agent** observes the current **state** in an **environment**.
+2. It selects an **action**.
+3. It receives a **reward** (positive or negative/penalty) and transitions to a **new state**.
+4. Over many iterations, it learns a strategy/policy that **maximizes cumulative reward**.
+
+### Examples
+
+- **AlphaGo & Chess:** Trained across millions of games; moves leading to wins are reinforced, while losing moves are discouraged.
+
+---
 
 
