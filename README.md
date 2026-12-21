@@ -439,5 +439,90 @@ Therefore, H₁ is selected because it produces zero classification errors on th
 \]
 
 ---
+# Machine Learning: Teach by Doing — Day 7 Notes
+## Linear Classifiers (Part 2)
 
+**Source:** [ML Teach by Doing Lecture 7: Linear Classifiers Part 2 (Vizuara)](http://www.youtube.com/watch?v=HHYF4OVI7RQ)
+
+**Instructor:** Dr. Raj Dandekar
+
+**Primary Reference:** MIT 6.036 *Introduction to Machine Learning*
+
+## 1. Completing the 6 ML Steps (Focus: Steps 4–6)
+
+Building on Day 6 (gathering data, hypothesis class, and loss function for Cats vs. Dogs), Day 7 covers:
+
+- **Step 4 — Find the ML Algorithm:** Introduce the **Random Linear Classifier**.
+- **Step 5 — Run the ML Algorithm:** Sample candidate lines and evaluate their errors.
+- **Step 6 — Validate the Results:** Separate **classifier evaluation** (test error) from **learning algorithm evaluation** (cross-validation).
+
+## 2. The Random Linear Classifier Algorithm
+
+- **Inputs:** Dataset \(D\) and hyperparameter \(K\) (number of random choices).
+- **Outputs:** Parameters \((\theta_0,\theta_1,\theta_2)\) defining the straight line:
+
+\[
+\theta_1X_1+\theta_2X_2+\theta_0=0
+\]
+
+- **Procedure:**
+  1. Select \(K\) random choices of \((\theta_0,\theta_1,\theta_2)\) (i.e., \(K\) candidate lines \(h_1,h_2,\dots,h_K\)).
+  2. Compute the error (number of mistakes) for each choice.
+  3. Pick the hypothesis with the lowest error.
+
+### Graph A: Error vs. Hyperparameter K
+
+```text
+Error
+  ^
+  | \
+  |  \
+  |   \___________  <-- Stagnates / plateaus at low error
+  |        ^
+  |     Ideal K (chosen via CV)
+  +-----------------------> K (random choices)
+```
+
+- Very small \(K\) (e.g., \(K=1\)) usually yields high error.
+- Increasing \(K\) raises the chance of hitting a good separator until returns diminish.
+
+## 3. Parameters vs. Hyperparameters
+
+| Aspect | Parameters | Hyperparameters |
+|---|---|---|
+| **Behavior** | Updated/changed as the model learns | Fixed **before** training begins |
+| **Role** | Define the learned hypothesis itself | Control the learning process / search |
+| **Lecture Example** | \(\theta_0,\theta_1,\theta_2\) | \(K\) (number of random lines tested) |
+
+## 4. Validation: Classifier Performance vs. Learning Algorithm Performance
+
+- **Train / Test Split:** Never train on 100% of the data; hold out a **test set** to judge generalization on unseen animals (like mock exams vs. homework).
+- **Classifier Performance (Test Error):** Compares specific hypotheses (e.g., \(H_1\) vs. \(H_2\)) on the held-out test set.
+- **Learning Algorithm Performance (Cross-Validation Error):** Judges whether the training procedure itself (including choices like \(K\), preprocessing, or cleaning) generalizes well.
+
+## 5. K-Fold Cross-Validation (6-Fold Walkthrough)
+
+Split the **training set** into 6 folds (\(D_1,D_2,D_3,D_4,D_5,D_6\)) without touching the test set:
+
+```text
+Full Dataset
+├── Test Set (held out for final hypothesis validation)
+└── Training Set
+    ├── Fold 1: Train on [D2..D6] -> Val error ε1 on D1
+    ├── Fold 2: Train on [D1,D3..D6] -> Val error ε2 on D2
+    ├── ...
+    └── Fold 6: Train on [D1..D5] -> Val error ε6 on D6
+```
+
+### Cross-Validation Error (CVE)
+
+\[
+\text{CVE}(K)=\frac{1}{6}\sum_{i=1}^{6}\varepsilon_i
+\]
+
+### Workflow
+
+1. Compute \(\text{CVE}(K)\) across candidate values (e.g., \(K\in\{1,5,50,10000,100000\}\)).
+2. Pick the \(K\) with the lowest \(\text{CVE}\) to finalize the learning algorithm.
+3. Run the finalized algorithm to pick the best hypothesis, then report **test error** on the untouched test set.
 
