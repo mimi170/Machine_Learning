@@ -112,11 +112,4 @@ Just like weather forecasting, predicting unknown future outcomes from past data
 
 ---
 
-## Key Takeaways
 
-- Machine Learning is a subset of Artificial Intelligence.
-- Deep Learning is a subset of Machine Learning.
-- Data plays a central role in Machine Learning.
-- Machine Learning is not a magic box; humans play an important role in the ML process.
-- The six steps of ML involve five human-driven steps and one computer-driven step.
-- **Generalization is a central goal of Machine Learning.**
